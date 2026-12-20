@@ -27,7 +27,7 @@ Exit code 1 when anything is flagged, so it can fail a CI step.
 ## Install
 
 ```
-cargo install --git https://github.com/divyamarora595/build-day-11
+cargo install --git https://github.com/divyamarora595/Heft
 ```
 
 One binary, no system libraries. SVG rendering is done by resvg.
