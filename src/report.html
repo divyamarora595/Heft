@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heft report</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f10; --glass: rgba(30, 29, 28, .6); --line: rgba(240, 236, 228, .08);
+  --text: #ece9e4; --text-2: #aaa59d; --muted: #75716b; --amber: #f5b13d;
+  --mono: "Martian Mono", ui-monospace, monospace;
+  --spring: linear(0, .25 6%, .9 18%, 1.08 26%, 1.03 36%, .99 48%, 1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Hanken Grotesk", system-ui, sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: 40px 32px 96px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; }
+.brand svg { width: 28px; height: 28px; }
+h1 { font-size: 44px; line-height: 1.12; font-weight: 500; margin: 64px 0 12px; max-width: 22ch; }
+h1 em { font-style: normal; color: var(--amber); }
+.lede { color: var(--text-2); max-width: 64ch; margin: 0 0 40px; font-size: 17px; }
+.num, td.n, .axis, .tip { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.panel { background: var(--glass); backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.scale { position: relative; height: 380px; margin: 8px 0 0; }
+.band { position: absolute; top: 0; bottom: 36px; background: rgba(240, 236, 228, .035); border-left: 1px dashed rgba(240,236,228,.12); border-right: 1px dashed rgba(240,236,228,.12); }
+.mid { position: absolute; top: 0; bottom: 36px; width: 1px; background: rgba(240,236,228,.35); }
+.mid span { position: absolute; top: -2px; left: 28px; font-family: var(--mono); font-size: 11px; color: var(--text-2); white-space: nowrap; }
+.floor { position: absolute; left: 0; right: 0; bottom: 36px; height: 1px; background: var(--line); }
+.axis { position: absolute; bottom: 8px; font-size: 11px; color: var(--muted); transform: translateX(-50%); }
+.ico { position: absolute; width: 20px; height: 20px; opacity: .72; border-radius: 4px;
+  transition: transform 700ms var(--spring), opacity 160ms ease; transform: translateY(var(--y)); }
+.ico.pre { transform: translateY(calc(var(--y) - 40px)); opacity: 0; }
+.ico.flag { opacity: 1; filter: drop-shadow(0 0 0 var(--amber)); }
+.ico.flag img { filter: sepia(1) saturate(6) hue-rotate(-12deg) brightness(1.05); }
+.ico img { width: 20px; height: 20px; display: block; }
+.ico:hover, .ico:focus-visible { opacity: 1; outline: 1px solid var(--text-2); outline-offset: 2px; z-index: 2; }
+.more { position: absolute; font-family: var(--mono); font-size: 10px; color: var(--muted); transform: translateX(-110%); white-space: nowrap; }
+.tip { position: absolute; pointer-events: none; background: #1c1b1a; border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 10px; font-size: 12px; color: var(--text); white-space: nowrap; display: none; z-index: 5; }
+h2 { font-size: 20px; font-weight: 500; margin: 48px 0 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-weight: 500; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.n, th.n { text-align: right; }
+td.n.off { color: var(--amber); }
+td img { width: 20px; height: 20px; vertical-align: middle; }
+.empty { color: var(--text-2); }
+@media (prefers-reduced-motion: reduce) { .ico, .ico.pre { transition: none; transform: translateY(var(--y)); opacity: .72; } .ico.flag { opacity: 1; } }
+@media (max-width: 720px) { h1 { font-size: 30px; margin-top: 40px; } main { padding: 24px 16px 64px; } .scale { height: 300px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 25h22" stroke="#ece9e4" stroke-width="2" stroke-linecap="round"/><path d="M16 25V9" stroke="#ece9e4" stroke-width="2" stroke-linecap="round"/><path d="M7 13h18" stroke="#ece9e4" stroke-width="1.2" stroke-linecap="round"/><circle cx="25" cy="13" r="3.4" fill="#f5b13d"/></svg>
+    Heft
+  </div>
+  <h1 id="headline"></h1>
+  <p class="lede" id="lede"></p>
+  <section class="panel" aria-label="Icons placed by stroke width">
+    <div class="scale" id="scale"></div>
+    <div class="tip" id="tip"></div>
+  </section>
+  <h2 id="t-title">Flagged icons</h2>
+  <div class="panel"><table id="table"></table></div>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const icons = DATA.icons, med = DATA.median, tol = DATA.tolerance / 100;
+const flagged = icons.filter(i => i.flag).sort((a, b) => Math.abs(b.rel) - Math.abs(a.rel));
+const fmt = v => v.toFixed(2);
+$('headline').innerHTML = flagged.length
+  ? `${flagged.length} of ${icons.length.toLocaleString()} icons are off the <em>${fmt(med)} px</em> stroke`
+  : `All ${icons.length.toLocaleString()} icons share a <em>${fmt(med)} px</em> stroke`;
+$('lede').textContent = `Every icon was drawn as pixels and measured along its centre line. It sits on the scale at the stroke width it measured, in pixels at 24 px. The shaded band is ${DATA.tolerance}% either side of the set median.`;
+
+const el = $('scale'), W = () => el.clientWidth, H = el.clientHeight - 36;
+const strokes = icons.map(i => i.stroke);
+const lo = Math.min(med * (1 - tol * 3), ...strokes), hi = Math.max(med * (1 + tol * 3), ...strokes);
+const x = v => 12 + (v - lo) / (hi - lo) * (W() - 44);
+
+function draw() {
+  el.innerHTML = '';
+  const band = document.createElement('div');
+  band.className = 'band'; band.style.left = x(med * (1 - tol)) + 'px'; band.style.width = (x(med * (1 + tol)) - x(med * (1 - tol))) + 'px';
+  el.append(band);
+  const mid = document.createElement('div'); mid.className = 'mid'; mid.style.left = x(med) + 10 + 'px';
+  mid.innerHTML = `<span>median ${fmt(med)}</span>`; el.append(mid);
+  const floor = document.createElement('div'); floor.className = 'floor'; el.append(floor);
+  const step = (hi - lo) > 2 ? 0.5 : 0.25;
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
+    const a = document.createElement('div'); a.className = 'axis'; a.style.left = x(v) + 10 + 'px'; a.textContent = fmt(v); el.append(a);
+  }
+  // Stack icons in columns 22 px wide; tall piles show a count instead of every icon.
+  const cols = new Map();
+  [...icons].sort((a, b) => a.flag - b.flag).forEach(i => {
+    const c = Math.round(x(i.stroke) / 22);
+    cols.has(c) || cols.set(c, []); cols.get(c).push(i);
+  });
+  const cap = Math.floor((H - 24) / 22);
+  for (const [c, list] of cols) {
+    list.sort((a, b) => b.flag - a.flag);
+    list.slice(0, cap).forEach((i, k) => {
+      const d = document.createElement('button');
+      d.className = 'ico pre' + (i.flag ? ' flag' : '');
+      d.style.cssText = `left:${c * 22}px;top:0;--y:${H - 22 * (k + 1)}px;transition-delay:${Math.min(k * 18, 400)}ms;background:none;border:0;padding:0;cursor:default`;
+      d.setAttribute('aria-label', `${i.name}, ${fmt(i.stroke)} px${i.flag ? ', flagged' : ''}`);
+      d.innerHTML = `<img alt="" src="data:image/png;base64,${i.thumb}">`;
+      const tip = $('tip');
+      const show = () => { tip.style.display = 'block'; tip.textContent = `${i.name}  ${fmt(i.stroke)} px  ${(i.rel * 100).toFixed(0)}%`;
+        tip.style.left = Math.min(c * 22 + 24, W() - 220) + 'px'; tip.style.top = (H - 22 * (k + 1) + 8) + 'px'; };
+      d.onmouseenter = d.onfocus = show; d.onmouseleave = d.onblur = () => tip.style.display = 'none';
+      el.append(d);
+    });
+    if (list.length > cap) {
+      const m = document.createElement('div'); m.className = 'more'; m.style.left = c * 22 + 'px'; m.style.top = '0px';
+      m.textContent = `+${(list.length - cap).toLocaleString()}`; el.append(m);
+    }
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.pre').forEach(n => n.classList.remove('pre'))));
+}
+draw();
+let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150); });
+
+const rows = flagged.length ? flagged : [];
+$('t-title').textContent = flagged.length ? `Flagged icons` : `No icons flagged`;
+$('table').innerHTML = rows.length
+  ? `<thead><tr><th></th><th>Icon</th><th class="n">Stroke</th><th class="n">From median</th><th class="n">Ink</th></tr></thead><tbody>` +
+    rows.map(i => `<tr><td><img alt="" src="data:image/png;base64,${i.thumb}"></td><td>${i.name.replace(/</g, '&lt;')}</td><td class="n">${fmt(i.stroke)}</td><td class="n off">${i.rel > 0 ? '+' : ''}${(i.rel * 100).toFixed(0)}%</td><td class="n">${(i.ink * 100).toFixed(1)}%</td></tr>`).join('') + '</tbody>'
+  : `<tbody><tr><td class="empty">Every icon is within ${DATA.tolerance}% of the median.</td></tr></tbody>`;
+</script>
+</body>
+</html>

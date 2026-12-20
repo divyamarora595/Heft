@@ -1,0 +1,1 @@
+Icons from Lucide (ISC licence, lucide.dev) and Heroicons (MIT licence, heroicons.com), copied unchanged except `bell-hand-edited-1.75px.svg`, a Lucide bell redrawn at 1.75 px to stand in for a hand edit.

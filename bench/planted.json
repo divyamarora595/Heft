@@ -1,0 +1,146 @@
+[
+ {
+  "stroke": 1.5,
+  "format": "svg",
+  "caught": 20,
+  "planted": 20,
+  "false_flags": 0,
+  "real": 199
+ },
+ {
+  "stroke": 1.5,
+  "format": "png24",
+  "caught": 20,
+  "planted": 20,
+  "false_flags": 1,
+  "real": 200
+ },
+ {
+  "stroke": 1.5,
+  "format": "png16",
+  "caught": 20,
+  "planted": 20,
+  "false_flags": 69,
+  "real": 200
+ },
+ {
+  "stroke": 1.75,
+  "format": "svg",
+  "caught": 20,
+  "planted": 20,
+  "false_flags": 0,
+  "real": 200
+ },
+ {
+  "stroke": 1.75,
+  "format": "png24",
+  "caught": 3,
+  "planted": 20,
+  "false_flags": 0,
+  "real": 200
+ },
+ {
+  "stroke": 1.75,
+  "format": "png16",
+  "caught": 14,
+  "planted": 20,
+  "false_flags": 70,
+  "real": 200
+ },
+ {
+  "stroke": 1.85,
+  "format": "svg",
+  "caught": 0,
+  "planted": 20,
+  "false_flags": 0,
+  "real": 199
+ },
+ {
+  "stroke": 1.85,
+  "format": "png24",
+  "caught": 1,
+  "planted": 20,
+  "false_flags": 1,
+  "real": 200
+ },
+ {
+  "stroke": 1.85,
+  "format": "png16",
+  "caught": 8,
+  "planted": 20,
+  "false_flags": 64,
+  "real": 200
+ },
+ {
+  "stroke": 2.15,
+  "format": "svg",
+  "caught": 0,
+  "planted": 20,
+  "false_flags": 0,
+  "real": 199
+ },
+ {
+  "stroke": 2.15,
+  "format": "png24",
+  "caught": 1,
+  "planted": 20,
+  "false_flags": 1,
+  "real": 199
+ },
+ {
+  "stroke": 2.15,
+  "format": "png16",
+  "caught": 18,
+  "planted": 20,
+  "false_flags": 73,
+  "real": 200
+ },
+ {
+  "stroke": 2.25,
+  "format": "svg",
+  "caught": 20,
+  "planted": 20,
+  "false_flags": 0,
+  "real": 198
+ },
+ {
+  "stroke": 2.25,
+  "format": "png24",
+  "caught": 1,
+  "planted": 20,
+  "false_flags": 2,
+  "real": 199
+ },
+ {
+  "stroke": 2.25,
+  "format": "png16",
+  "caught": 18,
+  "planted": 20,
+  "false_flags": 68,
+  "real": 200
+ },
+ {
+  "stroke": 2.5,
+  "format": "svg",
+  "caught": 19,
+  "planted": 20,
+  "false_flags": 0,
+  "real": 200
+ },
+ {
+  "stroke": 2.5,
+  "format": "png24",
+  "caught": 20,
+  "planted": 20,
+  "false_flags": 0,
+  "real": 200
+ },
+ {
+  "stroke": 2.5,
+  "format": "png16",
+  "caught": 20,
+  "planted": 20,
+  "false_flags": 56,
+  "real": 200
+ }
+]

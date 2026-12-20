@@ -1,0 +1,15 @@
+[package]
+name = "heft"
+version = "0.1.0"
+description = "Find icons whose stroke weight does not match the rest of the set, measured from pixels"
+license = "MIT"
+repository = "https://github.com/divyamarora595/build-day-11"
+edition = "2024"
+
+[dependencies]
+ab_glyph = "0.2.33"
+anyhow = "1.0.105"
+resvg = "0.51.0"
+
+[profile.release]
+strip = true

@@ -1,0 +1,99 @@
+[
+ {
+  "run": "Lucide",
+  "kind": "whole set",
+  "icons": 2516,
+  "median": 1.979,
+  "flagged": 0,
+  "seconds": 28.5,
+  "top_flags": []
+ },
+ {
+  "run": "Tabler outline",
+  "kind": "whole set",
+  "icons": 5691,
+  "median": 1.979,
+  "flagged": 14,
+  "seconds": 62.8,
+  "top_flags": [
+   "percentage-75.svg",
+   "percentage-80.svg",
+   "percentage-50.svg",
+   "brand-blackberry.svg",
+   "percentage-90.svg",
+   "brand-denodo.svg",
+   "percentage-60.svg",
+   "percentage-66.svg"
+  ]
+ },
+ {
+  "run": "Heroicons outline",
+  "kind": "whole set",
+  "icons": 322,
+  "median": 1.479,
+  "flagged": 1,
+  "seconds": 2.8,
+  "top_flags": [
+   "bold.svg"
+  ]
+ },
+ {
+  "run": "Phosphor regular",
+  "kind": "whole set",
+  "icons": 1504,
+  "median": 1.479,
+  "flagged": 0,
+  "seconds": 12.6,
+  "top_flags": []
+ },
+ {
+  "run": "200 Lucide + 12 Heroicons",
+  "kind": "real mix",
+  "icons": 211,
+  "median": 1.979,
+  "caught": 12,
+  "mixed_in": 12,
+  "false_flags": 0,
+  "own": 199
+ },
+ {
+  "run": "200 Lucide + 12 Phosphor",
+  "kind": "real mix",
+  "icons": 212,
+  "median": 1.979,
+  "caught": 12,
+  "mixed_in": 12,
+  "false_flags": 0,
+  "own": 200
+ },
+ {
+  "run": "200 Lucide + 12 Tabler",
+  "kind": "real mix",
+  "icons": 211,
+  "median": 1.979,
+  "caught": 0,
+  "mixed_in": 12,
+  "false_flags": 0,
+  "own": 199
+ },
+ {
+  "run": "200 Heroicons + 12 Lucide",
+  "kind": "real mix",
+  "icons": 212,
+  "median": 1.479,
+  "caught": 12,
+  "mixed_in": 12,
+  "false_flags": 1,
+  "own": 200
+ },
+ {
+  "run": "demo: 200 Lucide + 6 Heroicons + 1 scripted",
+  "kind": "real mix",
+  "icons": 205,
+  "median": 1.979,
+  "caught": 7,
+  "mixed_in": 7,
+  "false_flags": 0,
+  "own": 198
+ }
+]

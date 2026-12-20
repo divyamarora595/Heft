@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <title>Heft</title>
+  <!-- a beam scale: the amber weight is the one icon that does not balance -->
+  <path d="M5 25h22" stroke="#ece9e4" stroke-width="2" stroke-linecap="round"/>
+  <path d="M16 25V9" stroke="#ece9e4" stroke-width="2" stroke-linecap="round"/>
+  <path d="M7 13h18" stroke="#ece9e4" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="25" cy="13" r="3.4" fill="#f5b13d"/>
+</svg>
